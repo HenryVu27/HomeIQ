@@ -1,21 +1,25 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useWizardStore, WIZARD_STEPS } from "@/stores/wizard-store";
+import { useWizardStore } from "@/stores/wizard-store";
 import { WizardProgress } from "./wizard-progress";
 import { WizardNavigation } from "./wizard-navigation";
 import { Card, CardContent } from "@/components/ui/card";
+import { IncomeStep } from "./steps/income-step";
+import { SavingsStep } from "./steps/savings-step";
+import { DebtsStep } from "./steps/debts-step";
+import { CitySelectionStep } from "./steps/city-selection-step";
+import { ReviewStep } from "./steps/review-step";
 
-// Placeholder step components — will be replaced by real ones
-function StepPlaceholder({ step }: { step: number }) {
-  const info = WIZARD_STEPS[step - 1];
-  return (
-    <div className="flex flex-col items-center justify-center py-16 text-center">
-      <h2 className="text-2xl font-semibold tracking-tight">{info.label}</h2>
-      <p className="mt-2 text-muted-foreground">{info.description}</p>
-      <p className="mt-4 text-sm text-muted-foreground">Step {step} of 5 — form coming soon</p>
-    </div>
-  );
+function StepContent({ step }: { step: number }) {
+  switch (step) {
+    case 1: return <IncomeStep />;
+    case 2: return <SavingsStep />;
+    case 3: return <DebtsStep />;
+    case 4: return <CitySelectionStep />;
+    case 5: return <ReviewStep />;
+    default: return null;
+  }
 }
 
 export function WizardShell() {
@@ -40,7 +44,7 @@ export function WizardShell() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
             >
-              <StepPlaceholder step={step} />
+              <StepContent step={step} />
             </motion.div>
           </AnimatePresence>
         </CardContent>
